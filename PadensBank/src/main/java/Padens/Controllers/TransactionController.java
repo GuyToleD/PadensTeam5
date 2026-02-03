@@ -1,6 +1,5 @@
 package Padens.Controllers;
 
-import Padens.Models.Category;
 import Padens.Models.Transaction;
 import Padens.Services.TransactionService;
 import org.slf4j.Logger;
