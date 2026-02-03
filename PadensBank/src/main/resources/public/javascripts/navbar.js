@@ -57,6 +57,10 @@ const createNavbar = () => {
   logout.id = "logout";
   logout.text = "התנתקות";
 
+  logout.addEventListener("click", () => {
+      window.localStorage.clear();
+  });
+
   const helloSpan = document.createElement("span");
   helloSpan.id = "hello";
   const user = JSON.parse(window.localStorage.getItem("user"));
