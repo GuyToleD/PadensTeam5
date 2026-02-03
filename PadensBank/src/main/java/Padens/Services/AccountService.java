@@ -22,7 +22,7 @@ public class AccountService {
     }
 
     public Account getUser(int accountNum, String password) throws SQLException, NotFoundException{
-        logger.info("Getting user with account number: " + accountNum + " and password: " + password);
+        logger.info("Getting user with account number: " + accountNum);
 
         return this.accountRepository.getUser(accountNum, password);
     }

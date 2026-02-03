@@ -38,7 +38,7 @@ public class AccountController {
 
             return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
         } catch (Exception exception) {
-            logger.error("Error getting user with account number: " + accountNum + " and password: " + password);
+            logger.error("Error getting user with account number: " + accountNum);
 
             return new ResponseEntity<>(exception.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
         }

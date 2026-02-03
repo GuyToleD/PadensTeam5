@@ -2,7 +2,10 @@ import { login } from "./api.js";
 import { fireErrorSwal } from "./swal.js";
 
 document.addEventListener("DOMContentLoaded", () => {
-  checkIfUserIsLoggedIn();
+  // If user is logged in move to next page
+  if (window.localStorage.getItem("user")) {
+    window.location.href = "/home";
+  }
   
   document.getElementById("login").addEventListener("click", () => {
     loginUser(document.getElementById("accountNum").value, document.getElementById("password").value);
@@ -20,8 +23,4 @@ const loginUser = async (accountNum, password) => {
   }
 };
 
-const checkIfUserIsLoggedIn = () => {
-  if (window.localStorage.getItem("user")) {
-    window.location.href = "/home";
-  } 
-};
+
