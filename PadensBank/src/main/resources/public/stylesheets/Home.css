@@ -79,3 +79,18 @@ form {
         transform: translatey(0px);
     }
 }
+
+#new-transact-btn {
+    position:relative;
+    right: 0px;
+    height:30px;
+    width:30px;
+    background-color:  #2f4870;
+    border-radius: 50%;
+}
+
+#new-transact-btn i {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
