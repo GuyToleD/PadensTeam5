@@ -68,8 +68,8 @@
 
 <!-- Modal -->
 <div class="modal fade" id="addTransaction" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
+  <div class="modal-dialog rounded-5">
+    <div class="modal-content rounded-5">
         <h1 class="modal-title text-center fw-bolder fs-3"
          id="exampleModalLabel">העברה בנקאית חדשה</h1>
       
@@ -78,30 +78,30 @@
           <div class="row">
           <div class="col">
             <label for="acount-num" class="mx-1 col-form-label"> מספר חשבון </label>
-            <input type="text" class="form-control inputBox rounded-pill" id="acount-num" required>
+            <input style="background-color: rgb(209, 209, 209);" type="text" class="form-control inputBox rounded-pill" id="acount-num" required>
           </div>
           <div class="col">
             <label for="sum" class="mx-1 col-form-label"> סכום </label>
-            <input class="form-control inputBox rounded-pill" id="sum" required>
+            <input style="background-color: rgb(209, 209, 209);" class="form-control inputBox rounded-pill" id="sum" required>
           </div>
           <div class="col">
             <label for="category" class="mx-1 col-form-label"> קטגוריה </label>
-            <input class="form-control inputBox rounded-pill" id="category" required>
+            <input style="background-color: rgb(209, 209, 209);" class="form-control inputBox rounded-pill" id="category" required>
           </div>
           </div>
            <div class="row">
           <div class="col">
             <label for="description" class="mx-1 col-form-label"> פירוט </label>
-            <input type="text" class="form-control inputBox rounded-pill" id="description" required>
+            <input style="background-color: rgb(209, 209, 209);" type="text" class="form-control inputBox rounded-pill" id="description" required>
           </div>
           </div>
         </form>
-
+          <div class="d-inline-flex justify-content-start">
+            <button type="button" class="btn btn-secondary rounded-pill p-1 m-1" data-bs-dismiss="modal">בטל</button>
+            <button id="submit" type="button"  class="btn btn-primary rounded-pill p-1 m-1">אשר</button>
+          </div>
       </div>
-      <div class="d-inline-flex justify-content-start">
-        <button type="button" class="btn btn-secondary rounded-pill m-1" data-bs-dismiss="modal">בטל</button>
-        <button type="button" class="btn btn-primary rounded-pill m-1">אשר</button>
-    </div>
+      
     </div>
   </div>
 </div>
