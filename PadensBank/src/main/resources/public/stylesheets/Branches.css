@@ -1,0 +1,24 @@
+#title {
+    font-size: 4em;
+    font-weight: bold;
+    color: #2f4870;
+    line-height: 0.7;
+    margin: 40px 0px;
+}
+
+i {
+    margin-left: 10px;
+}
+
+#details span {
+    padding: 2px 15px;
+    border-radius: 15px
+}
+
+.open-branch {
+    background-color: #d4fad3;
+}
+
+.close-branch {
+    background-color: #ffb0b0;
+}
