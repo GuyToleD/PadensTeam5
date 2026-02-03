@@ -26,7 +26,7 @@ public class Account {
     }
 
     public int accountNum() {
-        return accountNum;
+        return this.accountNum;
     }
 
     public void setAccountNum(int accountNum) {
@@ -34,7 +34,7 @@ public class Account {
     }
 
     public double balance() {
-        return balance;
+        return this.balance;
     }
 
     public void setBalance(double balance) {
@@ -42,7 +42,7 @@ public class Account {
     }
 
     public String firstName() {
-        return firstName;
+        return this.firstName;
     }
 
     public void setFirstName(String firstName) {
@@ -50,7 +50,7 @@ public class Account {
     }
 
     public String lastName() {
-        return lastName;
+        return this.lastName;
     }
 
     public void setLastName(String lastName) {
@@ -58,7 +58,7 @@ public class Account {
     }
 
     public String password() {
-        return password;
+        return this.password;
     }
 
     public void setPassword(String password) {
