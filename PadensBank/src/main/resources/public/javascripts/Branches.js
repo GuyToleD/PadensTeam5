@@ -36,6 +36,7 @@ const loadBranches = async () => {
 const createBranch = (branchData) => {
   const details = document.createElement("div");
   details.id = 'details';
+  details.classList.add("d-flex", "align-items-center")
 
   const openStatus = document.createElement("span");
 
@@ -53,6 +54,7 @@ const createBranch = (branchData) => {
   if (branchData.hasAccessibility) {
     const hasAccessibility = document.createElement("i");
     hasAccessibility.classList.add("fa", "fa-wheelchair");
+    hasAccessibility.title = "הסניף נגיש";
     hasAccessibility.ariaHidden = "true";
 
     details.appendChild(hasAccessibility);
@@ -61,6 +63,7 @@ const createBranch = (branchData) => {
   if (branchData.hasATM) {
     const hasATM = document.createElement("i");
     hasATM.classList.add("fa", "fa-money");
+    hasATM.title = "בסניף יש כספומט";
     hasATM.ariaHidden = "true";
 
     details.appendChild(hasATM);
@@ -73,16 +76,18 @@ const createBranch = (branchData) => {
 
   const name = document.createElement("span");
   name.innerText = branchData.name;
+  name.classList.add("h3", "text-end", "branch-name");
   titles.appendChild(name);
 
   const address = document.createElement("span");
   address.innerText = branchData.address;
+  address.classList.add("text-end", "branch-address");
   titles.appendChild(address);
 
   const branch = document.createElement("li");
   branch.classList.add("list-group-item", "d-flex", "justify-content-between")
   branch.appendChild(details);
-  branch.appendChild(address);
+  branch.appendChild(titles);
 
   return branch;
 }

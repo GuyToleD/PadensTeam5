@@ -29,13 +29,19 @@
 
   <div class="d-flex flex-column align-items-center justify-content-center">
     <span class="h2" id="title">הסניפים שלנו</span>
-    <div class="checkboxes">
-      <span>נגישות</span>
-      <input type="checkbox">
-      <span>כספומט</span>
-      <input type="checkbox">
-      <span>פתוח</span>
-      <input type="checkbox">
+    <div class="checkboxes d-flex flex-row-reverse justify-content-between">
+      <div class="d-flex flex-row-reverse">
+        <input type="checkbox">
+        <span>נגישות</span>
+      </div>
+      <div class="d-flex flex-row-reverse">
+        <input type="checkbox">
+        <span>כספומט</span>
+      </div>
+      <div class="d-flex flex-row-reverse">
+        <input type="checkbox">
+        <span>פתוח</span>
+      </div>
     </div>
     <ul id="branches" class="list-group list-group-flush"></ul>
   </div>
