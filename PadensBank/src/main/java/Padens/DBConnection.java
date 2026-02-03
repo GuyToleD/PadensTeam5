@@ -9,7 +9,7 @@ public class DBConnection {
   private Connection connection;
   private static final String SERVER_ADDRESS = "jdbc:postgresql://localhost:5432/postgres";
   private static final String USERNAME = "postgres";
-  private static final String PASSWORD = "postgres";
+  private static final String PASSWORD = "1234";
 
   private DBConnection() {
     try {
