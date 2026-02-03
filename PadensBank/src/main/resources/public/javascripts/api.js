@@ -12,8 +12,6 @@ const getData = async (url) => {
 };
 
 const login = async (accountNum, password) => {
-  console.log(accountNum);
-  console.log(password);
   return await getData(`${serverURL}/accounts/login/${accountNum}/${password}`);
 };
 
