@@ -2,6 +2,7 @@ const serverURL = "http://localhost:9090";
 
 const getData = async (url) => {
   const res = await fetch(url);
+  console.log(res);
 
   if (!res.ok) {
     throw new Error(`${res.status} ${res.statusText}`);
@@ -10,8 +11,12 @@ const getData = async (url) => {
   return res.json();
 };
 
-const login = async (accountNum, password) =>
-  await getData(`${serverURL}/accounts/login/${accountNum}/${password}`);
+const login = async (accountNum, password) => {
+  console.log(accountNum);
+  console.log(password);
+  return await getData(`${serverURL}/accounts/login/${accountNum}/${password}`);
+};
+
 const addRating = async (rating) => {
   const res = await fetch(`${serverURL}/ratings`, {
     method: "POST",

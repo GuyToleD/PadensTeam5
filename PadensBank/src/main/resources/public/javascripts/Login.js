@@ -2,14 +2,14 @@ import { login } from "./api.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("login").addEventListener("click", () => {
-    window.location.href = "/home";
-    // loginUser(document.getElementById("accountNum").value, document.getElementById("password").value);
+    loginUser(document.getElementById("accountNum").value, document.getElementById("password").value);
   });
 });
 
 const loginUser = async (accountNum, password) => {
   try {
     const userData = await login(accountNum, password);
+    console.log(userData);
 
     window.localStorage.setItem("user", JSON.stringify(userData));
     window.location.href = "/home";
