@@ -94,3 +94,13 @@ form {
   justify-content: center;
   align-items: center;
 }
+
+input {
+    color: grey;
+}
+
+.inputBox{
+    border-radius: 40%;
+    color: grey;
+    background-color: grey;
+}

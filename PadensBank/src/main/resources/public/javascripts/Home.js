@@ -7,5 +7,11 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 const modelPopUp = (event) => {
-    console.log("model")
+    console.log("model");
+
+    const modal = document.createElement("div");
+    modal.classList.add("modal");
+    modal.tabIndex =  "-1";
+
+    return modal;
 };
