@@ -77,8 +77,8 @@ const addTransaction = (event) => {
     };
 
     addToDb(data);
+    closeMe();
 
-    // document.getElementById("submit").setAttribute(dis) data-bs-dismiss="modal"
-// AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA COME BACK TO HERE
+    // document.getElementById("submit").setAttribute = "modal";
 }
 };
