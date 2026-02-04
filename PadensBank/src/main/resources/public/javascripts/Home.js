@@ -6,15 +6,12 @@ import {
   postData,
   patchData,
 } from "./api.js";
+import { fireErrorSwal } from "./swal.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("navbar").appendChild(createNavbar());
 
   console.log(formsInputs);
-
-//   document.getElementById("abort").addEventListener("click", () => {
-//     document.getElementById("abort").dispose();
-//   });
 
   formsInputs.forEach(({ element, rules }) => {
     element.addEventListener("input", () => {
@@ -108,7 +105,7 @@ const addTransaction = async (event) => {
       document.getElementById("submit").classList.remove("btn-primary");
       
     } catch (error) {
-      console.log(error);
+    fireErrorSwal("מספר חשבון לא קיים במערכת") 
     }
   } else {
     formsInputs.forEach((element) => {
