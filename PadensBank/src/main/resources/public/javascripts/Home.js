@@ -12,6 +12,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   console.log(formsInputs);
 
+//   document.getElementById("abort").addEventListener("click", () => {
+//     document.getElementById("abort").dispose();
+//   });
+
   formsInputs.forEach(({ element, rules }) => {
     element.addEventListener("input", () => {
       updateClassState(element, isValueValid(rules, element.value));
@@ -19,7 +23,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   document.getElementById("submit").addEventListener("click", addTransaction);
-  addOptions();
+  await addOptions();
   const user = JSON.parse(window.localStorage.getItem("user"));
 
   createBalance(user.balance);
@@ -69,22 +73,6 @@ const addOptions = async () => {
   });
 };
 
-const isValueValid = (rules, value) => rules.every((rule) => rule(value));
-
-const updateClassState = (element, isValid) => {
-  element.classList.toggle("is-valid", isValid);
-  element.classList.toggle("is-invalid", !isValid);
-};
-
-const areAllFieldsValid = () =>
-  formsInputs.reduce((isAllValid, { element, rules }) => {
-    const isFieldValid = isValueValid(rules, element.value);
-
-    updateClassState(element, isFieldValid);
-
-    return isAllValid && isFieldValid;
-  });
-
 const addTransaction = async (event) => {
   event.preventDefault();
 
@@ -114,27 +102,14 @@ const addTransaction = async (event) => {
       console.log("bbb");
 
       await updateTransactions(user.accountNum);
-      await createBalance(await getDa                                                   ta(`${serverURL}/accounts/${data.fromAccountNum}/balance`))
+      await createBalance(await getData(`${serverURL}/accounts/${data.fromAccountNum}/balance`));
 
-    //   window.location.reload();
+      refresh();
+      document.getElementById("submit").classList.remove("btn-primary");
+      
     } catch (error) {
       console.log(error);
     }
-
-
-    //   Promise.resolve({});
-    //   if (error.status)
-    // }
-    // const updateCurAccount = await patchData(`/accounts/${user.accountNum}/update`, user.balance - data.amount);
-    // const addToOtherUser = await patchData(`/accounts/${data.toAccountNum}/add`, data.amount);
-
-    // await post.then(updateTransactions(user.accountNum)).then(window.location.reload()).catch(error => console.log(error));
-
-    // await post.then(updateCurAccount).then(addToOtherUser).catch(error => console.log(error));
-    // Promise.all([post, updateCurAccount, addToOtherUser])
-    // .then((updateTransactions(user.accountNum))).catch(error => console.log(error));
-
-    // window.location.reload();
   } else {
     formsInputs.forEach((element) => {
       if (
@@ -147,7 +122,29 @@ const addTransaction = async (event) => {
   }
 };
 
-// or code
+const isValueValid = (rules, value) => rules.every((rule) => rule(value));
+
+const updateClassState = (element, isValid) => {
+  element.classList.toggle("is-valid", isValid);
+  element.classList.toggle("is-invalid", !isValid);
+};
+
+const areAllFieldsValid = () =>
+  formsInputs.reduce((isAllValid, { element, rules }) => {
+    const isFieldValid = isValueValid(rules, element.value);
+
+    updateClassState(element, isFieldValid);
+
+    return isAllValid && isFieldValid;
+  });
+
+
+const refresh = () => {
+    formsInputs.forEach(form => {
+        form.element.value = "";
+        form.element.classList.remove("is-valid");
+    })
+}
 
 const updateTransactions = async (accountNum) => {
   const transactions = await lastTransactionsOfAccount(accountNum);
@@ -182,3 +179,4 @@ const createTransactionInfo = (transactionInfo, text) => {
 const createBalance = (balance) => {
   document.getElementById("account-currency").innerText = `₪${balance}`;
 };
+
