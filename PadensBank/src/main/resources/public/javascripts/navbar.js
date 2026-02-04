@@ -27,25 +27,25 @@ const createNavbar = () => {
   ];
 
   options.forEach((option) => {
-    console.log(option.route)
-    const li = document.createElement("li");
-    li.classList.add("nav-item", "h4");
+    const navElement = document.createElement("li");
+    navElement.classList.add("nav-item", "h4");
 
-    const routeLink = document.createElement("a");
-    routeLink.classList.add("nav-link", "px-1");
-    routeLink.href = option.route;
-    routeLink.text = option.title;
+    const routelink = document.createElement("a");
+    routelink.classList.add("nav-link", "px-1");
+    routelink.href = option.route;
+    routelink.text = option.title;
+    routelink.id = option.route.substring(1);
 
     const fullURL = window.location.href;
     const currRoute = fullURL.substring(serverURL.length);
     const onRouteEffect = "active";
 
     if (currRoute === option.route) {
-      routeLink.classList.add(onRouteEffect);
+      routelink.classList.add(onRouteEffect);
     }
 
-    li.appendChild(routeLink);
-    ul.appendChild(li);
+    navElement.appendChild(routelink);
+    ul.appendChild(navElement);
   });
 
   navbarContent.appendChild(ul);
