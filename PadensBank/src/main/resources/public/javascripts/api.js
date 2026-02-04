@@ -11,6 +11,37 @@ const getData = async (url) => {
   return res.json();
 };
 
+const postData = async (url, requestData) => {
+  const res = await fetch(url, {
+    method: "POST",
+    body: JSON.stringify(requestData),
+    headers: { "content-type": "application/json" },
+  });
+
+  console.log(res);
+
+  if (!res.ok) {
+    throw new Error(`${res.status} ${res.statusText}`);
+  }
+
+  return await res.json();
+};
+
+const patchData = async (url, data = {}) => {
+  const res = await fetch(url, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+
+  if (!res.ok) {
+    throw new Error(`${res.status} ${res.statusText}`);
+  }
+
+  return await res.json();
+};
 
 const lastTransactionsOfAccount = async (accountNum) => {
   return await getData(`${serverURL}/transactions/${accountNum}`);
@@ -71,4 +102,4 @@ const getExchangeRates = async () => {
   }
 };
 
-export { serverURL, login, addRating, addInquiry, getExchangeRates, lastTransactionsOfAccount };
+export { serverURL, login, addRating, addInquiry, getExchangeRates, lastTransactionsOfAccount, getData, postData, patchData };

@@ -1,7 +1,13 @@
 import { createNavbar } from "./navbar.js";
-import { lastTransactionsOfAccount } from "./api.js";
+import {
+  lastTransactionsOfAccount,
+  serverURL,
+  getData,
+  postData,
+  patchData,
+} from "./api.js";
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("navbar").appendChild(createNavbar());
 
   console.log(formsInputs);
@@ -13,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("submit").addEventListener("click", addTransaction);
-
+  addOptions();
   const user = JSON.parse(window.localStorage.getItem("user"));
 
   createBalance(user.balance);
@@ -49,10 +55,18 @@ const formsInputs = [
   },
 ];
 
-const addToDb = (data) => {
-  // add a fetch to post the data
-  console.log(data);
-  console.log((new Date()).toString)
+// Adding options to select bar in form
+const addOptions = async () => {
+  const select = document.getElementById("category");
+
+  const optionsList = await getData(`${serverURL}/categories`);
+
+  optionsList.forEach((option) => {
+    var opt = document.createElement("option");
+    opt.value = option.id;
+    opt.innerHTML = option.categoryName;
+    select.appendChild(opt);
+  });
 };
 
 const isValueValid = (rules, value) => rules.every((rule) => rule(value));
@@ -71,23 +85,51 @@ const areAllFieldsValid = () =>
     return isAllValid && isFieldValid;
   });
 
-const addTransaction = (event) => {
+const addTransaction = async (event) => {
   event.preventDefault();
+
+  const user = JSON.parse(window.localStorage.getItem("user"));
 
   const areFieldsValid = areAllFieldsValid();
 
+  console.log(user.accountNum);
+
   if (areFieldsValid) {
     const data = {
-      // user: JSON.parse(window.localStorage.getItem("user"));,
-      ...Object.fromEntries(
-        formsInputs.map(({ name, element }) => [name, element.value ?? ""]),
-      ),
+      id: 1,
+      amount: document.getElementById("sum").value,
+      date: new Date(),
+      description: document.getElementById("description").value,
+      categoryId: document.getElementById("category").value,
+      fromAccountNum: user.accountNum,
+      toAccountNum: document.getElementById("acount-num").value,
     };
 
-    addToDb(data);
+    console.log(data.toAccountNum);
+    try {
+      console.log("aaa");
+      const post = await postData(`${serverURL}/transactions`, data);
+      await post;
+      console.log("bbb");
 
-    window.location.reload();    
-    // document.getElementById("submit").setAttribute = "modal";
+      await updateTransactions(user.accountNum);
+
+      window.location.reload();
+    } catch (error) {
+    //   console.log(error);
+      Promise.resolve({});
+      if (error.status)
+    }
+    // const updateCurAccount = await patchData(`/accounts/${user.accountNum}/update`, user.balance - data.amount);
+    // const addToOtherUser = await patchData(`/accounts/${data.toAccountNum}/add`, data.amount);
+
+    // await post.then(updateTransactions(user.accountNum)).then(window.location.reload()).catch(error => console.log(error));
+
+    // await post.then(updateCurAccount).then(addToOtherUser).catch(error => console.log(error));
+    // Promise.all([post, updateCurAccount, addToOtherUser])
+    // .then((updateTransactions(user.accountNum))).catch(error => console.log(error));
+
+    // window.location.reload();
   } else {
     formsInputs.forEach((element) => {
       if (

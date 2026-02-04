@@ -43,7 +43,10 @@ public class TransactionController {
         try {
             this.transactionService.addTransaction(transaction);
 
-            return new ResponseEntity<>("Transaction with id" + transaction.id() +  " was successfully added." , HttpStatus.CREATED);
+            return ResponseEntity.status(HttpStatus.OK).body("transaction from account number " + transaction.fromAccountNum() +
+                    " was successfully added.");
+//            return ResponseEntity.ok("transaction from account number " + transaction.fromAccountNum() +
+//                    " was successfully added.");
         } catch (SQLIntegrityConstraintViolationException e) {
             return new ResponseEntity<>(
                     "No account exists with given account number " +
