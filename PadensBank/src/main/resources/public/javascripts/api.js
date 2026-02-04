@@ -2,7 +2,6 @@ const serverURL = "http://localhost:9090";
 
 const getData = async (url) => {
   const res = await fetch(url);
-  console.log(res);
 
   if (!res.ok) {
     throw new Error(`${res.status} ${res.statusText}`);
@@ -11,6 +10,13 @@ const getData = async (url) => {
   return res.json();
 };
 
+const getExpensesOfAccountByMonth = async (accountNum, startDate, endDate) => {
+  return await getData(`${serverURL}/transactions/${accountNum}/expenses/${startDate}/${endDate}`);
+};
+
+const getIncomesOfAccountByMonth = async (accountNum, startDate, endDate) => {
+  return await getData(`${serverURL}/transactions/${accountNum}/incomes/${startDate}/${endDate}`);
+};
 
 const lastTransactionsOfAccount = async (accountNum) => {
   return await getData(`${serverURL}/transactions/${accountNum}`);
@@ -75,4 +81,5 @@ const getBranchesData = async () => {
   return await getData(`${serverURL}/branches`);
 }
 
-export { serverURL, login, addRating, addInquiry, getExchangeRates, lastTransactionsOfAccount, getBranchesData };
+export { serverURL, login, addRating, addInquiry, getExchangeRates, lastTransactionsOfAccount, getBranchesData, getExpensesOfAccountByMonth, getIncomesOfAccountByMonth };
+
