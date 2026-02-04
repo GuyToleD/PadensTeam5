@@ -1,3 +1,4 @@
+import { getBranchesData } from './api.js';
 import { createNavbar } from './navbar.js';
 import { fireErrorSwal } from './swal.js';
 
@@ -8,19 +9,9 @@ document.addEventListener("DOMContentLoaded", () => {
   loadBranches();
 });
 
-const getData = async (url) => {
-  const res = await fetch(url);
-
-  if (!res.ok) {
-    throw new Error(`${res.status} ${res.statusText}`)
-  }
-
-  return res
-};
-
 const loadBranches = async () => {
   try {
-    const branchesData = [... await (await getData('http://localhost:9090/branches')).json()];
+    const branchesData = [... await getBranchesData()];
     const branches = document.getElementById("branches");
 
     branchesData.forEach(branchData => {
@@ -46,7 +37,6 @@ const createBranch = (branchData) => {
   } else {
     openStatus.innerText = 'סגור כעת';
     openStatus.classList.add("close-branch");
-
   }
 
   details.appendChild(openStatus);
@@ -93,15 +83,9 @@ const createBranch = (branchData) => {
 }
 
 const isOpen = (branch) => {
-  const currentTime = formatToSeconds(getCurrentFormatedTime());
+  const currentTime = getCurrentFormatedTime();
 
-  return formatToSeconds(branch.opensAt) <= currentTime && currentTime < formatToSeconds(branch.closesAt);
-}
-
-const formatToSeconds = (formatedTime) => {
-  const formatedTimeSplited = formatedTime.split(':');
-
-  return (+formatedTimeSplited[0]) * 60 * 60 + (+formatedTimeSplited[1]) * 60 + (+formatedTimeSplited[2]);
+  return branch.opensAt <= currentTime && currentTime < branch.closesAt;
 }
 
 const getCurrentFormatedTime = () => {
