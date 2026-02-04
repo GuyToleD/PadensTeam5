@@ -30,6 +30,10 @@ public class TransactionService {
         return this.transactionRepository.getAccountLastTransactions(AMOUNT_OF_TRANSACTIONS, accountNum);
     }
 
+    public void addTransaction (Transaction transaction) throws  SQLException {
+        this.transactionRepository.addTransaction(transaction);
+    }
+
 
 
 }

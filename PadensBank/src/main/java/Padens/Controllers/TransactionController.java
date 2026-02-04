@@ -7,11 +7,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.List;
 
 @RestController
@@ -36,6 +35,23 @@ public class TransactionController {
             logger.error("Error getting transactions of account: " + accountNum);
 
             return new ResponseEntity<>(exception.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @PostMapping("")
+    public ResponseEntity<Object> addTransaction(@RequestBody Transaction transaction) {
+        try {
+            this.transactionService.addTransaction(transaction);
+
+            return new ResponseEntity<>("Transaction with id" + transaction.id() +  " was successfully added." , HttpStatus.CREATED);
+        } catch (SQLIntegrityConstraintViolationException e) {
+            return new ResponseEntity<>(
+                    "No account exists with given account number " +
+                            transaction.toAccountNum(), HttpStatus.NOT_FOUND);
+        } catch (SQLException exception) {
+            return new ResponseEntity<>(
+                    "Error inserting new Transaction -> " +
+                            exception.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 }

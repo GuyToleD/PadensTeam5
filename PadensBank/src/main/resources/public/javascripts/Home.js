@@ -52,6 +52,7 @@ const formsInputs = [
 const addToDb = (data) => {
   // add a fetch to post the data
   console.log(data);
+  console.log((new Date()).toString)
 };
 
 const isValueValid = (rules, value) => rules.every((rule) => rule(value));

@@ -4,10 +4,7 @@ import Padens.DBConnection;
 import Padens.Models.Transaction;
 import org.springframework.stereotype.Repository;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -41,5 +38,33 @@ public class TransactionRepository {
         }
 
         return lastTransactions;
+    }
+
+    public void  addTransaction(Transaction transaction) throws SQLException {
+        final  String INSERT_NEW_TRANSACTION = "INSERT INTO padens.transaction(\n" +
+                "\tid, amount, date, description, category, from_account_num, to_account_num)\n" +
+                "\tVALUES (DEFAULT, ?, ?, ?, ?, ?, ?);";
+
+        try (Connection connection = DBConnection.instance().connection();
+             PreparedStatement statement = connection.prepareStatement(INSERT_NEW_TRANSACTION)) {
+
+            statement.setDouble(1, transaction.amount());
+            statement.setDate(2, new Date(transaction.date().getTime()));
+            statement.setString(3, transaction.description());
+            statement.setInt(4, transaction.categoryId());
+            statement.setInt(5, transaction.fromAccountNum());
+            statement.setInt(6, transaction.toAccountNum());
+
+            if (statement.executeUpdate() == 0) {
+                throw new SQLException("data was not changed");
+            }
+        } catch (SQLException exception) {
+            if (exception.getSQLState().equals("23503")) {
+                throw new SQLIntegrityConstraintViolationException
+                        ("Foreign key constraint violation:  " + exception.getMessage());
+            } else {
+                throw new SQLException("couldn't add Transaction " + exception.getMessage());
+            }
+        }
     }
 }
