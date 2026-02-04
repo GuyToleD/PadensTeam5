@@ -25,7 +25,7 @@ public class TransactionService {
         final int AMOUNT_OF_TRANSACTIONS = 5;
 
         logger.info("Getting the last " + AMOUNT_OF_TRANSACTIONS
-                + " transactions the account " + accountNum + " has made");
+                + " transactions from account: " + accountNum);
 
         return this.transactionRepository.getAccountLastTransactions(AMOUNT_OF_TRANSACTIONS, accountNum);
     }
