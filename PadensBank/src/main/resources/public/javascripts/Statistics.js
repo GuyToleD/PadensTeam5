@@ -1,12 +1,13 @@
 import { createNavbar } from './navbar.js';
-import Chart from 'chart.js/auto';
 import { serverURL } from "./api.js";
-
+import Chart from 'chart.js';
 
 document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("navbar").appendChild(createNavbar());
     document.getElementById("statistics-tab").appendChild(createStatisticTab());
     const user = JSON.parse(window.localStorage.getItem('user'));
+
+    createTrackinGraph();
 })
 
 const createStatisticTab = () => {
@@ -37,8 +38,6 @@ const createStatisticTab = () => {
     const currRoute = fullURL.substring(serverURL.length);
     const onRouteEffect = "active";
 
-    console.log(currRoute)
-
     if (currRoute === option.route) {
       routeLink.classList.add("text-decoration-underline", onRouteEffect);
     }
@@ -57,4 +56,37 @@ const createStatisticTab = () => {
 
   return nav;
 };
+
+const createTrackinGraph = () => {
+    const incomeExpenceGraph = document.getElementById("tracking_graph");
+
+    const DATA_COUNT = 12;
+    const NUMBER_CFG = {count: DATA_COUNT, min: 0, max: 100};
+
+    const labels = Utils.months({count: 12});
+    const data = {
+    labels: labels,
+    datasets: [
+        {
+        label: 'Dataset 1',
+        data: Utils.numbers(NUMBER_CFG),
+        borderColor: Utils.CHART_COLORS.red,
+        backgroundColor: Utils.transparentize(Utils.CHART_COLORS.red, 0.5),
+        },
+        {
+        label: 'Dataset 2',
+        data: Utils.numbers(NUMBER_CFG),
+        borderColor: Utils.CHART_COLORS.blue,
+        backgroundColor: Utils.transparentize(Utils.CHART_COLORS.blue, 0.5),
+        }
+    ]
+    };
+
+    const myChart = new Chart(incomeExpenceGraph, {
+        type: "line",
+        data: data,
+        options: {}
+    });
+}
+
 export { createStatisticTab };

@@ -10,8 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 const updateTransactions = async (accountNum) => {
-    const container = document.getElementById("transaction-container");
-
     const transactions = await lastTransactionsOfAccount(accountNum);
 
     const transactionContainers = document.getElementsByClassName("transition");
