@@ -70,7 +70,6 @@ const createTransectionsArrayByMonth = async (monthsAmount, transactionType, acc
         const endDate = createEndDate(iretateDate);
 
         currMonthsToShow.push(months[iretateDate.getMonth()]);
-        console.log(iretateDate);
         
         transactionType.push(await url(accountNum, startDate, endDate));
         iretateDate.setMonth((iretateDate.getMonth()) % 12 + 1);
