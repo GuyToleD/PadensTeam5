@@ -108,18 +108,23 @@ const addTransaction = async (event) => {
     console.log(data.toAccountNum);
     try {
       console.log("aaa");
-      const post = await postData(`${serverURL}/transactions`, data);
-      await post;
+      await postData(`${serverURL}/transactions`, data);
+      await patchData(`${serverURL}/accounts/${user.accountNum}/update`, user.balance - data.amount);
+      await patchData(`${serverURL}/accounts/${data.toAccountNum}/add`, data.amount);
       console.log("bbb");
 
       await updateTransactions(user.accountNum);
+      await createBalance(await getDa                                                   ta(`${serverURL}/accounts/${data.fromAccountNum}/balance`))
 
-      window.location.reload();
+    //   window.location.reload();
     } catch (error) {
-    //   console.log(error);
-      Promise.resolve({});
-      if (error.status)
+      console.log(error);
     }
+
+
+    //   Promise.resolve({});
+    //   if (error.status)
+    // }
     // const updateCurAccount = await patchData(`/accounts/${user.accountNum}/update`, user.balance - data.amount);
     // const addToOtherUser = await patchData(`/accounts/${data.toAccountNum}/add`, data.amount);
 
@@ -145,8 +150,6 @@ const addTransaction = async (event) => {
 // or code
 
 const updateTransactions = async (accountNum) => {
-  const container = document.getElementById("transaction-container");
-
   const transactions = await lastTransactionsOfAccount(accountNum);
 
   const transactionContainers = document.getElementsByClassName("transition");

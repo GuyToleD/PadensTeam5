@@ -36,4 +36,11 @@ public class AccountService {
         this.accountRepository.addToBalance(amountToAdd, accountNum);
         logger.info("updated acount: " + accountNum);
     }
+
+    public int getBalance(int accountNum) throws SQLException {
+        int balance = this.accountRepository.getBalance(accountNum);
+        logger.info("Getting balance of account number: " + accountNum);
+
+        return balance;
+    }
 }

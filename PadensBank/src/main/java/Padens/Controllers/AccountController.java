@@ -44,6 +44,23 @@ public class AccountController {
         }
     }
 
+    @GetMapping("/{accountNum}/balance")
+    public ResponseEntity<Object> getBalance(@PathVariable int accountNum) {
+        try {
+            int balance = this.accountService.getBalance(accountNum);
+
+            return ResponseEntity.ok(balance);
+        } catch (NotFoundException e) {
+            logger.info(e.getMessage());
+
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
+        } catch (Exception exception) {
+            logger.error("Error getting user with account number: " + accountNum);
+
+            return new ResponseEntity<>(exception.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
 
     @PatchMapping("/{accountNum}/update")
     public ResponseEntity<Object> updateBalance(@RequestBody double newAmount,

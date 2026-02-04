@@ -24,7 +24,7 @@ const postData = async (url, requestData) => {
     throw new Error(`${res.status} ${res.statusText}`);
   }
 
-  return await res.json();
+  return res;
 };
 
 const patchData = async (url, data = {}) => {
@@ -40,7 +40,7 @@ const patchData = async (url, data = {}) => {
     throw new Error(`${res.status} ${res.statusText}`);
   }
 
-  return await res.json();
+  return res;
 };
 
 const lastTransactionsOfAccount = async (accountNum) => {

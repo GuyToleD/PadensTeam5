@@ -45,8 +45,6 @@ public class TransactionController {
 
             return ResponseEntity.status(HttpStatus.OK).body("transaction from account number " + transaction.fromAccountNum() +
                     " was successfully added.");
-//            return ResponseEntity.ok("transaction from account number " + transaction.fromAccountNum() +
-//                    " was successfully added.");
         } catch (SQLIntegrityConstraintViolationException e) {
             return new ResponseEntity<>(
                     "No account exists with given account number " +

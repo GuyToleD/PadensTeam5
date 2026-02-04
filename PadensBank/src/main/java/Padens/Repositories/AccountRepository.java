@@ -42,6 +42,32 @@ public class AccountRepository {
     return account;
   }
 
+    public int getBalance(int accountNum) throws SQLException, NotFoundException {
+        final String GET_ACCOUNT_QUERY =
+                "SELECT balance\n"
+                        + "FROM padens.account\n"
+                        + "WHERE account_num = ? ;";
+
+        int balance = 0;
+
+        try (Connection connection = DBConnection.instance().connection();
+             PreparedStatement statement = connection.prepareStatement(GET_ACCOUNT_QUERY)) {
+
+            statement.setInt(1, accountNum);
+
+            ResultSet resultSet = statement.executeQuery();
+
+            if (resultSet.next()) {
+        balance = resultSet.getInt(1);
+      }
+    } catch (SQLException exception) {
+            throw new SQLException("SQLException -> " + exception.getMessage());
+        }
+
+        return balance;
+    }
+
+
   public void updateBalance(double newAmount, int accountNum) throws SQLException {
     final String UPDATE_BALANCE =
         "UPDATE padens.account\n" + "\tSET balance= ? \n" + "\tWHERE account_num= ? ;";
