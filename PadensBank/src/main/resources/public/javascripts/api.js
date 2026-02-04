@@ -37,7 +37,7 @@ const addInquiry = async (inquiry) => {
     headers: { "content-type": "application/json" },
   });
 
-    if (!res.ok) {
+  if (!res.ok) {
     throw new Error(`${res.status} ${res.statusText}`);
   }
 
@@ -71,4 +71,8 @@ const getExchangeRates = async () => {
   }
 };
 
-export { serverURL, login, addRating, addInquiry, getExchangeRates, lastTransactionsOfAccount };
+const getBranchesData = async () => {
+  return await getData(`${serverURL}/branches`);
+}
+
+export { serverURL, login, addRating, addInquiry, getExchangeRates, lastTransactionsOfAccount, getBranchesData };
