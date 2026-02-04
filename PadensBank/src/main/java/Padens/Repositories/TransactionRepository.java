@@ -1,6 +1,7 @@
 package Padens.Repositories;
 
 import Padens.DBConnection;
+import Padens.Exceptions.NotFoundException;
 import Padens.Models.Transaction;
 import org.springframework.stereotype.Repository;
 
@@ -9,6 +10,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 @Repository
@@ -41,5 +43,65 @@ public class TransactionRepository {
         }
 
         return lastTransactions;
+    }
+
+    public double getAccountExpensesInMonth(Date startDate, Date endDate, int accountNum)
+            throws SQLException {
+        final String GET_ACCOUNT_EXPENSES_IN_MONTH = "SELECT SUM(amount) AS sum\n" +
+                "FROM padens.transaction \n" +
+                "WHERE from_account_num = ?\n" +
+                "\tAND date BETWEEN ? AND ?;";
+
+        try (Connection connection = DBConnection.instance().connection();
+             PreparedStatement statement = connection.prepareStatement(GET_ACCOUNT_EXPENSES_IN_MONTH)) {
+
+            java.sql.Timestamp startDateTimeStamp = new java.sql.Timestamp(startDate.getTime());
+            java.sql.Timestamp endDateTimeStamp = new java.sql.Timestamp(endDate.getTime());
+
+            statement.setInt(1, accountNum);
+            statement.setTimestamp(2, startDateTimeStamp);
+            statement.setTimestamp(3, endDateTimeStamp);
+
+
+            ResultSet resultSet = statement.executeQuery();
+
+            if (resultSet.next()) {
+                return resultSet.getDouble("sum");
+            } else {
+                return 0;
+            }
+        } catch (SQLException exception) {
+            throw new SQLException("SQLException -> " + exception.getMessage());
+        }
+    }
+
+    public double getAccountIncomesInMonth(Date startDate, Date endDate, int accountNum)
+            throws SQLException {
+        final String GET_ACCOUNT_EXPENSES_IN_MONTH = "SELECT SUM(amount) AS sum\n" +
+                "FROM padens.transaction \n" +
+                "WHERE to_account_num = ?\n" +
+                "\tAND date BETWEEN ? AND ?;";
+
+        try (Connection connection = DBConnection.instance().connection();
+             PreparedStatement statement = connection.prepareStatement(GET_ACCOUNT_EXPENSES_IN_MONTH)) {
+
+            java.sql.Timestamp startDateTimeStamp = new java.sql.Timestamp(startDate.getTime());
+            java.sql.Timestamp endDateTimeStamp = new java.sql.Timestamp(endDate.getTime());
+
+            statement.setInt(1, accountNum);
+            statement.setTimestamp(2, startDateTimeStamp);
+            statement.setTimestamp(3, endDateTimeStamp);
+
+
+            ResultSet resultSet = statement.executeQuery();
+
+            if (resultSet.next()) {
+                return resultSet.getDouble("sum");
+            } else {
+                return 0;
+            }
+        } catch (SQLException exception) {
+            throw new SQLException("SQLException -> " + exception.getMessage());
+        }
     }
 }
