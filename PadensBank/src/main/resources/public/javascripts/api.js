@@ -11,6 +11,11 @@ const getData = async (url) => {
   return res.json();
 };
 
+
+const lastTransactionsOfAccount = async (accountNum) => {
+  return await getData(`${serverURL}/transactions/${accountNum}`);
+};
+
 const login = async (accountNum, password) => {
   return await getData(`${serverURL}/accounts/login/${accountNum}/${password}`);
 };
@@ -66,4 +71,4 @@ const getExchangeRates = async () => {
   }
 };
 
-export { serverURL, login, addRating, addInquiry, getExchangeRates };
+export { serverURL, login, addRating, addInquiry, getExchangeRates, lastTransactionsOfAccount };
