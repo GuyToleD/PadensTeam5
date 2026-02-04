@@ -41,48 +41,24 @@ public class Transaction {
         this.id = id;
     }
 
-    public double amount() {
-        return this.amount;
-    }
-
     public void setAmount(double amount) {
         this.amount = amount;
-    }
-
-    public Date date() {
-        return this.date;
     }
 
     public void setDate(Date date) {
         this.date = date;
     }
 
-    public String description() {
-        return this.description;
-    }
-
     public void setDescription(String description) {
         this.description = description;
-    }
-
-    public int categoryId() {
-        return this.categoryId;
     }
 
     public void setCategoryId(int categoryId) {
         this.categoryId = categoryId;
     }
 
-    public int fromAccountNum() {
-        return this.fromAccountNum;
-    }
-
     public void setFromAccountNum(int fromAccountNum) {
         this.fromAccountNum = fromAccountNum;
-    }
-
-    public int toAccountNum() {
-        return this.toAccountNum;
     }
 
     public void setToAccountNum(int toAccountNum) {
