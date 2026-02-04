@@ -38,6 +38,6 @@ const createTransactionInfo = (transactionInfo, text) => {
 };
 
 const createBalance = (balance) => {
-    document.getElementById("account-currency").innerText = balance;
+    document.getElementById("account-currency").innerText = `₪${balance}`;
 };
 
