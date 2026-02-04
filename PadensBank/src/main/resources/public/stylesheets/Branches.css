@@ -47,3 +47,7 @@ i {
 .close-branch {
     background-color: #ffb0b0;
 }
+
+.hide {
+    display: none;
+}
