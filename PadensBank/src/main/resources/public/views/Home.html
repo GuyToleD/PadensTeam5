@@ -82,21 +82,24 @@
           <div class="row">
           <div class="col">
             <label for="acount-num" class="mx-1 col-form-label"> מספר חשבון </label>
-            <input style="background-color: rgb(209, 209, 209);" type="text" class="form-control inputBox rounded-pill" id="acount-num" required>
+            <input style="background-color: rgb(209, 209, 209);" class="form-control rounded-pill" id="acount-num" required>
           </div>
           <div class="col">
             <label for="sum" class="mx-1 col-form-label"> סכום </label>
-            <input style="background-color: rgb(209, 209, 209);" class="form-control inputBox rounded-pill" id="sum" required>
+            <input style="background-color: rgb(209, 209, 209);" class="form-control rounded-pill" id="sum" required>
           </div>
           <div class="col">
             <label for="category" class="mx-1 col-form-label"> קטגוריה </label>
-            <input style="background-color: rgb(209, 209, 209);" class="form-control inputBox rounded-pill" id="category" required>
-          </div>
+            <select style="background-color: rgb(209, 209, 209);" class="form-select rounded-pill" aria-label="Default select example" id="category" required>
+              <option selected></option>
+              <option value="1"> aaa</option>
+            </select>
+            </div>
           </div>
            <div class="row">
           <div class="col">
             <label for="description" class="mx-1 col-form-label"> פירוט </label>
-            <input style="background-color: rgb(209, 209, 209);" type="text" class="form-control inputBox rounded-pill" id="description" required>
+            <input style="background-color: rgb(209, 209, 209);" type="text" class="form-control rounded-pill" id="description" required>
           </div>
           </div>
         </form>
