@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
+import java.util.Date;
 import java.util.List;
 
 @Service
@@ -28,6 +29,18 @@ public class TransactionService {
                 + " transactions from account: " + accountNum);
 
         return this.transactionRepository.getAccountLastTransactions(AMOUNT_OF_TRANSACTIONS, accountNum);
+    }
+
+    public double getAccountExpensesInMonth(Date startDate, Date endDate, int accountNum) throws SQLException {
+        logger.info("Getting account " + accountNum + " amount of expenses in month " + startDate.getMonth());
+
+        return this.transactionRepository.getAccountExpensesInMonth(startDate, endDate, accountNum);
+    }
+
+    public double getAccountIncomesInMonth(Date startDate, Date endDate, int accountNum) throws SQLException {
+        logger.info("Getting account " + accountNum + " amount of incomes in month " + startDate.getMonth());
+
+        return this.transactionRepository.getAccountIncomesInMonth(startDate, endDate, accountNum);
     }
 
 
