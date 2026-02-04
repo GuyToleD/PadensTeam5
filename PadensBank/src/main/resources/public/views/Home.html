@@ -26,36 +26,39 @@
   <div id="navbar"></div>
 
   <body>
-    <div class="home container ">
-      <div id="blue-circle"></div>
-      <div class="row-3 m-0 p-0 d-flex justify-content-around">
-        <div class="col align-items-center">
-          <img src="../assets/bankpig.png" class="picture img-fluid" max-height="50vh">
-          </img>
+  <div class="home container ">
+    <div id="blue-circle"></div>
+    <div class="row-3 m-0 p-0 d-flex justify-content-around">
+      <div class="col align-items-center">
+        <img src="../assets/bankpig.png" class="picture img-fluid" max-height="50vh">
+        </img>
+      </div>
+      <div class="col-5 mt-5 pt-5">
+        <div class="row text-center p-2 m-4">
+          <span class="text-muted" id="currency-explaining">ערך העובר ושב בחשבונך</span>
+          <span class="h2 mt-1" id="account-currency"></span>
         </div>
-        <div class="col-5 mt-5 pt-5">
-          <div class="row text-center p-2 m-4">
-            <span class="text-muted" id="currency-explaining">ערך העובר ושב בחשבונך</span>
-            <span class="h2 mt-1" id="account-currency">₪34,000</span>
+        <div class="row mt-5 p-5 d-flex align-items-center text-center" id="transaction-container">
+          <span class="lead" id="transitions-explaining">תנועות אחרונות בחשבון</span>
+          <div class="my-1 py-3 px-3 transition">
+            <span class="text-muted h5 amount"></span>
+            <span class="h5 description"></span>
           </div>
-          <div class="row mt-5 p-5 d-flex align-items-center text-center">
-            <span class="lead" id="transitions-explaining">תנועות אחרונות בחשבון</span>
-            <div class="my-1 py-3 px-3 transition up">
-              <span class="text-muted h5">₪ 100</span>
-              <span class="h5">העברה בביט</span>
-            </div>
-            <div class="my-1 py-3 px-3 transition down">
-              <span class="text-muted h5">₪ 52.5</span>
-              <span class="h5">הזמנה מוולט</span>
-            </div>
-            <div class="my-1 py-3 px-3 transition up">
-              <span class="text-muted h5">₪ 1000</span>
-              <span class="h5">משכורת</span>
-            </div>
-            <div class="my-1 py-3 px-3 transition down">
-              <span class="text-muted h5">₪ 300</span>
-              <span class="h5">קניות בסופר </span>
-            </div>
+          <div class="my-1 py-3 px-3 transition">
+            <span class="text-muted h5 amount"></span>
+            <span class="h5 description"></span>
+          </div>
+          <div class="my-1 py-3 px-3 transition">
+            <span class="text-muted h5 amount"></span>
+            <span class="h5 description"></span>
+          </div>
+          <div class="my-1 py-3 px-3 transition">
+            <span class="text-muted h5 amount"></span>
+            <span class="h5 description"></span>
+          </div>
+          <div class="my-1 py-3 px-3 transition">
+            <span class="text-muted h5 amount"></span>
+            <span class="h5 description"></span>
           </div>
         </div>
       </div>
