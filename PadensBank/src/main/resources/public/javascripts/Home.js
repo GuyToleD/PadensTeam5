@@ -24,7 +24,13 @@ const updateTransactions = async (accountNum) => {
         transactionContainers[index].setAttribute("data-bs-target", "#transition-modal");
         transactionContainers[index].addEventListener("click", () => {
             document.getElementById("modal-description").innerText = transaction.description;
-            document.getElementById("modal-account-number").innerText = transaction.toAccountNum;
+
+            if (transactionContainers[index].classList.contains("down")) {
+                document.getElementById("modal-account-number").innerText = transaction.toAccountNum;
+            } else {
+                document.getElementById("modal-account-number").innerText = transaction.fromAccountNum;
+            }
+
             document.getElementById("modal-amount").innerText = transaction.amount;
             document.getElementById("modal-date").innerText = transaction.date;
         })
