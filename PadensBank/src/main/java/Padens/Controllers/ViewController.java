@@ -29,4 +29,14 @@ public class ViewController {
   public String infoService() {
     return "views/InfoAndService.html";
   }
+
+  @RequestMapping("/statistics-disection")
+  public String statisticDisectService() {
+    return "views/Statistics-disection.html";
+  }
+
+  @RequestMapping("/statistics-follow")
+  public String statisticFollowService() {
+    return "views/Statistics-follow.html";
+  }
 }
