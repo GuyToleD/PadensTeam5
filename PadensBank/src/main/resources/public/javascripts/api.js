@@ -2,7 +2,6 @@ const serverURL = "http://localhost:9090";
 
 const getData = async (url) => {
   const res = await fetch(url);
-  console.log(res);
 
   if (!res.ok) {
     throw new Error(`${res.status} ${res.statusText}`);

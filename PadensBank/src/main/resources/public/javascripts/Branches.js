@@ -6,6 +6,10 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("navbar").appendChild(createNavbar());
   const user = JSON.parse(window.localStorage.getItem('user'));
 
+  console.log([...document.getElementsByClassName("checkbox")]);
+
+  [...document.getElementsByClassName("checkbox")].forEach(element => element.addEventListener('click', filterBranches));
+
   loadBranches();
 });
 
@@ -22,9 +26,11 @@ const loadBranches = async () => {
   } catch (error) {
     fireErrorSwal('שגיאה בקבלת הסניפים');
   }
-}
+};
 
 const createBranch = (branchData) => {
+  const branch = document.createElement("li");
+  
   const details = document.createElement("div");
   details.id = 'details';
   details.classList.add("d-flex", "align-items-center")
@@ -34,6 +40,7 @@ const createBranch = (branchData) => {
   if (isOpen(branchData)) {
     openStatus.innerText = 'פתוח כעת';
     openStatus.classList.add("open-branch");
+    branch.classList.add("is-open");
   } else {
     openStatus.innerText = 'סגור כעת';
     openStatus.classList.add("close-branch");
@@ -47,6 +54,8 @@ const createBranch = (branchData) => {
     hasAccessibility.title = "הסניף נגיש";
     hasAccessibility.ariaHidden = "true";
 
+    branch.classList.add("has-accessibility");
+
     details.appendChild(hasAccessibility);
   }
 
@@ -55,6 +64,8 @@ const createBranch = (branchData) => {
     hasATM.classList.add("fa", "fa-money");
     hasATM.title = "בסניף יש כספומט";
     hasATM.ariaHidden = "true";
+
+    branch.classList.add("has-atm");
 
     details.appendChild(hasATM);
   }
@@ -74,19 +85,18 @@ const createBranch = (branchData) => {
   address.classList.add("text-end", "branch-address");
   titles.appendChild(address);
 
-  const branch = document.createElement("li");
-  branch.classList.add("list-group-item", "d-flex", "justify-content-between")
+  branch.classList.add("list-group-item", "d-flex", "justify-content-between", "branch");
   branch.appendChild(details);
   branch.appendChild(titles);
 
   return branch;
-}
+};
 
 const isOpen = (branch) => {
   const currentTime = getCurrentFormatedTime();
 
   return branch.opensAt <= currentTime && currentTime < branch.closesAt;
-}
+};
 
 const getCurrentFormatedTime = () => {
   const time = new Date();
@@ -95,7 +105,7 @@ const getCurrentFormatedTime = () => {
   const seconds = fixTime(time.getSeconds());
 
   return `${hours}:${minutes}:${seconds}`;
-}
+};
 
 const fixTime = (time) => {
   if (time < 10) {
@@ -103,4 +113,26 @@ const fixTime = (time) => {
   }
 
   return time;
-}
+};
+
+const filterBranches = () => {
+  const branches = document.getElementsByClassName("branch");
+  console.log(branches);
+  
+  const isOpenCheckBox = document.getElementById("is-open");
+  const hasAtmCheckBox = document.getElementById("atm");
+  const hasAccessibilityCheckBox = document.getElementById("accessability");
+
+  [...branches].forEach(branch => {
+      if ((isOpenCheckBox.checked && !branch.classList.contains("is-open")) || 
+          (hasAtmCheckBox.checked && !branch.classList.contains("has-atm")) || 
+          (hasAccessibilityCheckBox.checked && !branch.classList.contains("has-accessibility")))  {
+            branch.classList.add("hide");
+            branch.classList.remove("list-group-item", "d-flex");
+      } else {
+        branch.classList.remove("hide");
+      branch.classList.add("list-group-item", "d-flex");
+      } 
+  })
+};
+
