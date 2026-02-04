@@ -2,6 +2,7 @@ const serverURL = "http://localhost:9090";
 
 const getData = async (url) => {
   const res = await fetch(url);
+  console.log(res);
 
   if (!res.ok) {
     throw new Error(`${res.status} ${res.statusText}`);
@@ -10,8 +11,15 @@ const getData = async (url) => {
   return res.json();
 };
 
-const login = async (accountNum, password) =>
-  await getData(`${serverURL}/accounts/login/${accountNum}/${password}`);
+
+const lastTransactionsOfAccount = async (accountNum) => {
+  return await getData(`${serverURL}/transactions/${accountNum}`);
+};
+
+const login = async (accountNum, password) => {
+  return await getData(`${serverURL}/accounts/login/${accountNum}/${password}`);
+};
+
 const addRating = async (rating) => {
   const res = await fetch(`${serverURL}/ratings`, {
     method: "POST",
@@ -63,4 +71,4 @@ const getExchangeRates = async () => {
   }
 };
 
-export { serverURL, login, addRating, addInquiry, getExchangeRates };
+export { serverURL, login, addRating, addInquiry, getExchangeRates, lastTransactionsOfAccount };
