@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -71,6 +72,19 @@ public class TransactionController {
             return ResponseEntity.ok(expenseInMonth);
         } catch (Exception exception) {
             logger.error("Error getting transactions of account: " + accountNum + " in month " + startDate.getMonth());
+
+            return new ResponseEntity<>(exception.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @GetMapping("/{accountNum}/disection")
+    public ResponseEntity<Object> getAccountDisectionSum(@PathVariable int accountNum) {
+        try {
+            ArrayList<Double> disectionSum = this.transactionService.getAccountDisectionSum(accountNum);
+
+            return ResponseEntity.ok(disectionSum);
+        } catch (Exception exception) {
+            logger.error("Error getting disection sum of account: " + accountNum);
 
             return new ResponseEntity<>(exception.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
         }

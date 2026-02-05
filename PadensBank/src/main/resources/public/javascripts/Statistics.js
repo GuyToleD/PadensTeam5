@@ -1,5 +1,5 @@
 import { createNavbar } from './navbar.js';
-import { serverURL, getExpensesOfAccountByMonth, getIncomesOfAccountByMonth } from "./api.js";
+import { serverURL, getExpensesOfAccountByMonth, getIncomesOfAccountByMonth, getCategories, getDisectionSum } from "./api.js";
 
 document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("navbar").appendChild(createNavbar());
@@ -7,53 +7,54 @@ document.addEventListener("DOMContentLoaded", () => {
     const user = JSON.parse(window.localStorage.getItem('user'));
 
     createTrackinGraph(12, user.accountNum);
+    createDisectionGraph(user.accountNum);
 })
 
 const createStatisticTab = () => {
-  const nav = document.createElement("nav");
-  nav.classList.add("navbar", "navbar-expand-lg", "px-4");
+    const nav = document.createElement("nav");
+    nav.classList.add("navbar", "navbar-expand-lg", "px-4");
 
-  const container = document.createElement("div");
-  container.classList.add("d-flex", "justify-content-center");
+    const container = document.createElement("div");
+    container.classList.add("d-flex", "justify-content-center");
 
-  const navbarContent = document.createElement("div");
-  navbarContent.classList.add("row");
+    const navbarContent = document.createElement("div");
+    navbarContent.classList.add("row");
 
-  const options = [
-    { route: "/statistics-disection", title: "ניתוח קטגוריות" },
-    { route: "/statistics-follow", title: "מעקב" },
-  ];
+    const options = [
+        { route: "/statistics-disection", title: "ניתוח קטגוריות" },
+        { route: "/statistics-follow", title: "מעקב" },
+    ];
 
-  options.forEach((option) => {
-    const li = document.createElement("p");
-    li.classList.add( "px-3","col", "display-6");
-    
-    const routeLink = document.createElement("a");
-    routeLink.classList.add("nav-link", "text-nowrap", "text-center");
-    routeLink.href = option.route;
-    routeLink.text = option.title;
+    options.forEach((option) => {
+        const li = document.createElement("p");
+        li.classList.add("px-3", "col", "display-6");
 
-    const fullURL = window.location.href;
-    const currRoute = fullURL.substring(serverURL.length);
-    const onRouteEffect = "active";
+        const routeLink = document.createElement("a");
+        routeLink.classList.add("nav-link", "text-nowrap", "text-center");
+        routeLink.href = option.route;
+        routeLink.text = option.title;
 
-    if (currRoute === option.route) {
-      routeLink.classList.add("text-decoration-underline", onRouteEffect);
-    }
+        const fullURL = window.location.href;
+        const currRoute = fullURL.substring(serverURL.length);
+        const onRouteEffect = "active";
 
-    if (currRoute.substring(0,11) === "/statistics") {
-      document.getElementById("statistics").classList.add(onRouteEffect)
-    }
+        if (currRoute === option.route) {
+            routeLink.classList.add("text-decoration-underline", onRouteEffect);
+        }
 
-    li.appendChild(routeLink);
-    navbarContent.appendChild(li);
-  });
+        if (currRoute.substring(0, 11) === "/statistics") {
+            document.getElementById("statistics").classList.add(onRouteEffect)
+        }
 
-  container.appendChild(navbarContent);
+        li.appendChild(routeLink);
+        navbarContent.appendChild(li);
+    });
 
-  nav.appendChild(container);
+    container.appendChild(navbarContent);
 
-  return nav;
+    nav.appendChild(container);
+
+    return nav;
 };
 
 const months = ['January', 'Febuary', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -63,14 +64,13 @@ const createTransectionsArrayByMonth = async (monthsAmount, transactionType, acc
     let iretateDate = new Date(currDate.getFullYear() - 1, currDate.getMonth() + 1, currDate.getDate());
 
     const currMonthsToShow = [];
-    
-    for (let index = 0; index < monthsAmount; index++)
-    {
+
+    for (let index = 0; index < monthsAmount; index++) {
         const startDate = createStartDate(iretateDate);
         const endDate = createEndDate(iretateDate);
 
         currMonthsToShow.push(months[iretateDate.getMonth()]);
-        
+
         transactionType.push(await url(accountNum, startDate, endDate));
         iretateDate.setMonth((iretateDate.getMonth()) % 12 + 1);
     }
@@ -91,11 +91,11 @@ const createEndDate = (date) => {
     return endDate;
 };
 
-const daysInMonth =  (date) => {  
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1;
+const daysInMonth = (date) => {
+    const year = date.getFullYear();
+    const month = date.getMonth() + 1;
 
-  return new Date(year, month, 0).getDate();
+    return new Date(year, month, 0).getDate();
 };
 
 const createTrackinGraph = async (monthsAmount, accountNum) => {
@@ -110,19 +110,19 @@ const createTrackinGraph = async (monthsAmount, accountNum) => {
 
     const labels = currMonthsToShow;
     const data = {
-    labels: labels,
-    datasets: [
-        {
-        label: 'הכנסות',
-        data: incomes,
-        borderColor:  'rgb(242, 140, 40)',
-        },
-        {
-        label: 'הוצאות',
-        data: expenses,
-        borderColor: '	rgb(199,21,133)',
-        }
-    ]
+        labels: labels,
+        datasets: [
+            {
+                label: 'הכנסות',
+                data: incomes,
+                borderColor: 'rgb(242, 140, 40)',
+            },
+            {
+                label: 'הוצאות',
+                data: expenses,
+                borderColor: '	rgb(199,21,133)',
+            }
+        ]
     };
 
     const myChart = new Chart(incomeExpenceGraph, {
@@ -130,12 +130,38 @@ const createTrackinGraph = async (monthsAmount, accountNum) => {
         data: data,
         options: {
             scales: {
-            y: {
-                min: 0,
-            }
+                y: {
+                    min: 0,
+                }
             }
         }
     });
 };
+
+const createDisectionGraph = async (accountNum) => {
+    const incomeExpenceGraph = document.getElementById("disection-graph");
+
+    const categories = [... await getCategories()].map((category) => category['categoryName']);
+    var disectionSum = [... await getDisectionSum(accountNum)];
+    var barColors = ['rgb(255, 99, 132)', 'rgb(255, 159, 64)', 'rgb(75, 192, 192)', 'rgb(255, 205, 86)'];
+
+
+    new Chart(incomeExpenceGraph, {
+        type: "pie",
+        data: {
+            labels: categories,
+            datasets: [{
+                backgroundColor: barColors,
+                data: disectionSum
+            }]
+        },
+        options: {
+            title: {
+                display: true,
+                text: "World Wide Wine Production"
+            }
+        }
+    });
+}
 
 export { createStatisticTab };
