@@ -17,10 +17,10 @@ public class TransactionRepository {
             throws SQLException {
         final String GET_LAST_TRANSACTIONS_BY_ACCOUNT_NUMBER =
                 "SELECT id, amount, date, description, category, from_account_num, to_account_num\n" +
-                "FROM padens.transaction\n" +
-                "WHERE from_account_num = ? OR to_account_num = ?\n" +
-                "ORDER BY date DESC\n" +
-                "LIMIT ?;";
+                        "FROM padens.transaction\n" +
+                        "WHERE from_account_num = ? OR to_account_num = ?\n" +
+                        "ORDER BY date DESC\n" +
+                        "LIMIT ?;";
 
         List<Transaction> lastTransactions = new ArrayList<>();
 
@@ -130,4 +130,36 @@ public class TransactionRepository {
         }
     }
 
+
+    public ArrayList<Double> getAccountDisectionSum(int accountNum) throws SQLException {
+        final String GET_ACCOUNT_DISECTION_SUM = "SELECT SUM(amount)\n" +
+                "FROM padens.transaction\n" +
+                "WHERE from_account_num = ?\n" +
+                "GROUP BY category\n" +
+                "ORDER BY category ASC";
+
+        try (Connection connection = DBConnection.instance().connection();
+             PreparedStatement statement = connection.prepareStatement(GET_ACCOUNT_DISECTION_SUM)) {
+
+            statement.setInt(1, accountNum);
+
+            ResultSet resultSet = statement.executeQuery();
+
+            if (resultSet.next()) {
+                ArrayList<Double> disectionSum = new ArrayList<>();
+
+                disectionSum.add(resultSet.getDouble("sum"));
+
+                while (resultSet.next()) {
+                    disectionSum.add(resultSet.getDouble("sum"));
+                }
+
+                return disectionSum;
+            } else {
+                return null;
+            }
+        } catch (SQLException exception) {
+            throw new SQLException("SQLException -> " + exception.getMessage());
+        }
+    }
 }

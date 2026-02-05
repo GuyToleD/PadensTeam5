@@ -112,4 +112,12 @@ const getBranchesData = async () => {
   return await getData(`${serverURL}/branches`);
 }
 
-export { serverURL, login, addRating, addInquiry, getExchangeRates, lastTransactionsOfAccount, getBranchesData,  getData, postData, patchData, getExpensesOfAccountByMonth, getIncomesOfAccountByMonth };
+const getCategories = async () => {
+  return await getData(`${serverURL}/categories`);
+}
+
+const getDisectionSum = async (accountNum) => {
+  return await getData(`${serverURL}/transactions/${accountNum}/disection`)
+}
+
+export { serverURL, login, addRating, addInquiry, getExchangeRates, lastTransactionsOfAccount, getBranchesData, getExpensesOfAccountByMonth, getIncomesOfAccountByMonth, getCategories, getDisectionSum, getData, patchData, postData };
