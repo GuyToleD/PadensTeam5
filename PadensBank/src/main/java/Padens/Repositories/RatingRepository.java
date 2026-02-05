@@ -34,7 +34,7 @@ public class RatingRepository {
         return ratings;
     }
 
-    public boolean addRating(Rating rating) throws SQLException {
+    public void addRating(Rating rating) throws SQLException {
         try (Connection connection = DBConnection.instance().connection();
              PreparedStatement ps = connection.prepareStatement(INSERT_RATING_QUERY)) {
 
@@ -42,8 +42,9 @@ public class RatingRepository {
             ps.setInt(2, rating.ratingValue());
             ps.setDate(3, Date.valueOf(rating.ratingDate()));
 
-            int affectedRows = ps.executeUpdate();
-            return affectedRows > 0;
+            if (ps.executeUpdate() == 0) {
+                throw new SQLException("did not add rating ");
+            }
 
         } catch (SQLException e) {
             throw new SQLException("SQLException -> " + e.getMessage());

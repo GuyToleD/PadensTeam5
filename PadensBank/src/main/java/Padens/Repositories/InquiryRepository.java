@@ -5,15 +5,19 @@ import Padens.Models.Inquiry;
 import org.springframework.stereotype.Repository;
 
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 @Repository
 public class InquiryRepository {
 
     public void addInquiry(Inquiry inquiry) throws SQLException {
         final String INSERT_INQUIRY_SQL =
-                "INSERT INTO padens.inquiries (account_num, first_name, last_name, detail, inquiry_date) VALUES (?, ?, ?, ?, now())";
+                "INSERT INTO padens.inquiries (account_num, first_name, last_name, detail, inquiry_date) VALUES (?, ?, ?, ?, ?)";
 
         try (Connection connection = DBConnection.instance().connection();
              PreparedStatement ps = connection.prepareStatement(INSERT_INQUIRY_SQL)) {
@@ -22,6 +26,7 @@ public class InquiryRepository {
             ps.setString(2, inquiry.getFirstName());
             ps.setString(3, inquiry.getLastName());
             ps.setString(4, inquiry.getDetail());
+            ps.setDate(5, Date.valueOf(LocalDate.now()));
 
             ps.executeUpdate();
         } catch (SQLException e) {
