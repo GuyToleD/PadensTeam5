@@ -6,8 +6,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("navbar").appendChild(createNavbar());
   const user = JSON.parse(window.localStorage.getItem('user'));
 
-  console.log([...document.getElementsByClassName("checkbox")]);
-
   [...document.getElementsByClassName("checkbox")].forEach(element => element.addEventListener('click', filterBranches));
 
   loadBranches();
@@ -117,7 +115,6 @@ const fixTime = (time) => {
 
 const filterBranches = () => {
   const branches = document.getElementsByClassName("branch");
-  console.log(branches);
   
   const isOpenCheckBox = document.getElementById("is-open");
   const hasAtmCheckBox = document.getElementById("atm");

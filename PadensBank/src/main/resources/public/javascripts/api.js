@@ -37,7 +37,7 @@ const addRating = async (rating) => {
 };
 
 const addInquiry = async (inquiry) => {
-  const res = await fetch(`${serverURL}/inquiriy`, {
+  const res = await fetch(`${serverURL}/inquiries`, {
     method: "POST",
     body: JSON.stringify(inquiry),
     headers: { "content-type": "application/json" },
@@ -59,11 +59,10 @@ const getExchangeRates = async () => {
     }
 
     const data = await res.json();
-    console.log(data);
 
     return {
-      USD: data.rates.GBP,
-      EUR: data.rates.GBP,
+      USD: data.rates.USD,
+      EUR: data.rates.EUR,
       GBP: data.rates.GBP,
     };
   } catch (error) {

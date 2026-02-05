@@ -23,8 +23,8 @@ public class RatingService {
         return this.ratingRepository.getRatings();
     }
 
-    public boolean addRating(Rating rating) throws SQLException {
+    public void addRating(Rating rating) throws SQLException {
         logger.info("Adding rating: " + rating);
-        return this.ratingRepository.addRating(rating);
+        this.ratingRepository.addRating(rating);
     }
 }

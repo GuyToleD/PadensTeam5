@@ -20,6 +20,6 @@ public class InquiryService {
     public void addInquiry(Inquiry inquiry) throws SQLException {
         logger.info("Adding new Inquiry");
 
-        inquiryRepository.addInquiry(inquiry);
+        this.inquiryRepository.addInquiry(inquiry);
     }
 }
