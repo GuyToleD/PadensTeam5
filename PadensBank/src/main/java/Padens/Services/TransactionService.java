@@ -32,6 +32,7 @@ public class TransactionService {
         return this.transactionRepository.getAccountLastTransactions(AMOUNT_OF_TRANSACTIONS, accountNum);
     }
 
+
     public double getAccountExpensesInMonth(Date startDate, Date endDate, int accountNum) throws SQLException {
         logger.info("Getting account " + accountNum + " amount of expenses in month " + startDate.getMonth());
 
@@ -48,5 +49,9 @@ public class TransactionService {
         logger.info("Getting account " + accountNum + " disection sum");
 
         return this.transactionRepository.getAccountDisectionSum(accountNum);
+    }
+
+    public void addTransaction (Transaction transaction) throws  SQLException {
+        this.transactionRepository.addTransaction(transaction);
     }
 }
