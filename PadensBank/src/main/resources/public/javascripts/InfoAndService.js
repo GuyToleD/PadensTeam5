@@ -10,9 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("first-name-input").value = user.firstName;
   document.getElementById("last-name-input").value = user.lastName;
 
-  document.getElementById("saving-currency").textContent = user.balance;
-  document.getElementById("account-currency").textContent = user.savings;
-
 });
 
 
@@ -32,10 +29,20 @@ toggleButton.addEventListener("click", async () => {
     };
 
     try {
+      if (detailsInput.value.length > 30 || detailsInput.value.length === 0) {
+        throw new Error('יש להכניס עד 30 תווים בפירוט והוא אינו ריק');
+      }
+
       await addInquiry(inquiryData);
 
+      Swal.fire({
+        title: "Good job!",
+        text: "פנייה נשלחה בהצלחה!",
+        icon: "success"
+      });
+
     } catch (error) {
-      fireErrorSwal("שגיאה בהוספת פנייה");
+      fireErrorSwal(`${error.message}`);
     }
 });
 
@@ -46,19 +53,17 @@ toggleButton.addEventListener("click", async () => {
     star.addEventListener('click', async () => {
       selectedRating = parseInt(star.getAttribute('data-value'));
       updateStars(selectedRating);
-      console.log('דירוג נבחר:', 5 - selectedRating);
 
       try {
         const user = JSON.parse(window.localStorage.getItem("user"));
 
         await addRating({
-          ratingValue: 5 - selectedRating,
+          ratingValue: selectedRating,
           ratingDate: new Date().toISOString().slice(0, 10),
           accountNum: parseInt(user.accountNum),
         });
 
-      } catch (error) {
-      }
+      } catch (error) {}
     });
   });
 
@@ -80,7 +85,7 @@ toggleButton.addEventListener("click", async () => {
 
     const input = document.getElementById('saving-transfer-input').value;
 
-    if (/[\x00-\x1F\x7F]/.test(input)) {
+    if (!/^\d+(\.\d+)?$/.test(input)) {
       document.body.innerHTML = `
             <div style="background-color: #0000aa; color: white; height: 100vh; width: 100vw; 
                         display: flex; flex-direction: column; justify-content: center; align-items: center; 
