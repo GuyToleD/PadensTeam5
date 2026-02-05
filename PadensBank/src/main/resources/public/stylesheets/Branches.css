@@ -1,0 +1,53 @@
+#title {
+    color: #2f4870;
+    font-size: 4em;
+    font-weight: bold;
+    margin: 40px 0px;
+}
+
+.branch-name {
+    color: #2f4870;
+    font-weight: bold;
+}
+
+.branch-address {
+    color: #2f4870;
+    font-size: 1.5em;
+    font-weight: 100;
+}
+
+.checkboxes {
+    margin-left: 30px;
+    min-width: 18%;
+}
+
+.checkboxes span {
+    color: #2f4870;
+    margin-right: 4px;
+}
+
+
+i {
+    margin-left: 10px;
+}
+
+#branches {
+    min-width: 40%;
+}
+
+#details span {
+    padding: 2px 15px;
+    border-radius: 15px
+}
+
+.open-branch {
+    background-color: #d4fad3;
+}
+
+.close-branch {
+    background-color: #ffb0b0;
+}
+
+.hide {
+    display: none;
+}
