@@ -29,8 +29,8 @@ toggleButton.addEventListener("click", async () => {
     };
 
     try {
-      if (detailsInput.value.length > 30) {
-        throw new Error('יש להכניס עד 30 תווים בפירוט');
+      if (detailsInput.value.length > 30 || detailsInput.value.length === 0) {
+        throw new Error('יש להכניס עד 30 תווים בפירוט והוא אינו ריק');
       }
 
       await addInquiry(inquiryData);
