@@ -25,7 +25,7 @@ public class InquiryController {
     @PostMapping("")
     public ResponseEntity<Object> addInquiry(@RequestBody Inquiry inquiry) {
         try {
-            inquiryService.addInquiry(inquiry);
+            this.inquiryService.addInquiry(inquiry);
 
             return ResponseEntity.status(HttpStatus.CREATED).body("Inquiry added successfully");
         } catch (Exception e) {

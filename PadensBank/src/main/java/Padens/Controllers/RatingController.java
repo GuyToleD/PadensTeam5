@@ -36,13 +36,9 @@ public class RatingController {
     @PostMapping("")
     public ResponseEntity<Object> addRating(@RequestBody Rating rating) {
         try {
-            boolean success = ratingService.addRating(rating);
+            ratingService.addRating(rating);
 
-            if (success) {
-                return new ResponseEntity<>("Rating added successfully", HttpStatus.CREATED);
-            } else {
-                return new ResponseEntity<>("Failed to add rating", HttpStatus.BAD_REQUEST);
-            }
+            return new ResponseEntity<>("Rating added successfully", HttpStatus.CREATED);
         } catch (Exception e) {
             logger.error("Error adding rating", e);
 
