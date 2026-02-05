@@ -26,4 +26,21 @@ public class AccountService {
 
         return this.accountRepository.getUser(accountNum, password);
     }
+
+    public void updateBalance (double newAmount, int accountNum) throws SQLException {
+        this.accountRepository.updateBalance(newAmount, accountNum);
+        logger.info("updated acount: " + accountNum);
+    }
+
+    public void addToBalance (double amountToAdd, int accountNum) throws SQLException {
+        this.accountRepository.addToBalance(amountToAdd, accountNum);
+        logger.info("updated acount: " + accountNum);
+    }
+
+    public int getBalance(int accountNum) throws SQLException {
+        int balance = this.accountRepository.getBalance(accountNum);
+        logger.info("Getting balance of account number: " + accountNum);
+
+        return balance;
+    }
 }

@@ -18,6 +18,7 @@ h1 {
     padding-top: 3px;
 
     background-color:  #2f4870;
+    color: white;
 }
 
 
@@ -85,4 +86,29 @@ form {
     100% {
         transform: translatey(0px);
     }
+}
+
+#new-transact-btn {
+    position:relative;
+    right: 0px;
+    height:40px;
+    width:40px;
+    background-color:  #2f4870;
+    border-radius: 50%;
+}
+
+#new-transact-btn i {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+input {
+    color: grey;
+}
+
+.inputBox{
+    border-radius: 40%;
+    color: grey;
+    background-color: grey;
 }

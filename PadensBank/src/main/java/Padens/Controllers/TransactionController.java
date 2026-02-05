@@ -9,12 +9,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
+import org.springframework.web.bind.annotation.*;
 import java.util.Date;
+import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.List;
 
 @RestController
@@ -59,20 +57,44 @@ public class TransactionController {
         }
     }
 
-    @GetMapping("/{accountNum}/incomes/{startDate}/{endDate}")
-    public ResponseEntity<Object> getAccountIncomesInMonth
-            (@PathVariable @DateTimeFormat(pattern = "dd.MM.yyyy") Date startDate, @PathVariable
-            @DateTimeFormat(pattern = "dd.MM.yyyy") Date endDate, @PathVariable int accountNum) {
+  @GetMapping("/{accountNum}/incomes/{startDate}/{endDate}")
+  public ResponseEntity<Object> getAccountIncomesInMonth(
+      @PathVariable @DateTimeFormat(pattern = "dd.MM.yyyy") Date startDate,
+      @PathVariable @DateTimeFormat(pattern = "dd.MM.yyyy") Date endDate,
+      @PathVariable int accountNum) {
+    try {
+      System.out.println(endDate);
+      System.out.println(startDate);
+      double expenseInMonth =
+          this.transactionService.getAccountIncomesInMonth(startDate, endDate, accountNum);
+
+      return ResponseEntity.ok(expenseInMonth);
+    } catch (Exception exception) {
+      logger.error(
+          "Error getting transactions of account: "
+              + accountNum
+              + " in month "
+              + startDate.getMonth());
+
+      return new ResponseEntity<>(exception.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+        }
+    @PostMapping("")
+    public ResponseEntity<Object> addTransaction(@RequestBody Transaction transaction) {
         try {
-            System.out.println(endDate);
-            System.out.println(startDate);
-            double expenseInMonth = this.transactionService.getAccountIncomesInMonth(startDate, endDate, accountNum);
+            this.transactionService.addTransaction(transaction);
 
-            return ResponseEntity.ok(expenseInMonth);
-        } catch (Exception exception) {
-            logger.error("Error getting transactions of account: " + accountNum + " in month " + startDate.getMonth());
+            return ResponseEntity.status(HttpStatus.OK).body("transaction from account number " + transaction.fromAccountNum() +
+                    " was successfully added.");
+        } catch (SQLIntegrityConstraintViolationException e) {
+            return new ResponseEntity<>(
+                    "No account exists with given account number " +
+                            transaction.toAccountNum(), HttpStatus.NOT_FOUND);
+        } catch (SQLException exception) {
+            return new ResponseEntity<>(
+                    "Error inserting new Transaction -> " +
+                            exception.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
 
-            return new ResponseEntity<>(exception.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 }
