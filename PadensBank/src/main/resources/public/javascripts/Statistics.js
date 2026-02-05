@@ -61,7 +61,7 @@ const months = ['January', 'Febuary', 'March', 'April', 'May', 'June', 'July', '
 
 const createTransectionsArrayByMonth = async (monthsAmount, transactionType, accountNum, url) => {
     const currDate = new Date();
-    let iretateDate = new Date(currDate.getFullYear() - 1, currDate.getMonth(), currDate.getDate());
+    let iretateDate = new Date(currDate.getFullYear() - 1, currDate.getMonth() + 1, currDate.getDate());
 
     const currMonthsToShow = [];
 
@@ -104,8 +104,8 @@ const createTrackinGraph = async (monthsAmount, accountNum) => {
     const expenses = [];
     const incomes = [];
 
-    const currMonthsToShow = await createTransectionsArrayByMonth(monthsAmount, expenses, accountNum, getIncomesOfAccountByMonth);
-    await createTransectionsArrayByMonth(monthsAmount, incomes, accountNum, getExpensesOfAccountByMonth);
+    const currMonthsToShow = await createTransectionsArrayByMonth(monthsAmount, incomes, accountNum, getIncomesOfAccountByMonth);
+    await createTransectionsArrayByMonth(monthsAmount, expenses, accountNum, getExpensesOfAccountByMonth);
 
 
     const labels = currMonthsToShow;

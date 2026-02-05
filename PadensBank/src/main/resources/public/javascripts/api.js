@@ -16,6 +16,38 @@ const getExpensesOfAccountByMonth = async (accountNum, startDate, endDate) => {
 
 const getIncomesOfAccountByMonth = async (accountNum, startDate, endDate) => {
   return await getData(`${serverURL}/transactions/${accountNum}/incomes/${startDate}/${endDate}`);
+}
+
+const postData = async (url, requestData) => {
+  const res = await fetch(url, {
+    method: "POST",
+    body: JSON.stringify(requestData),
+    headers: { "content-type": "application/json" },
+  });
+
+  console.log(res);
+
+  if (!res.ok) {
+    throw new Error(`${res.status} ${res.statusText}`);
+  }
+
+  return res;
+};
+
+const patchData = async (url, data = {}) => {
+  const res = await fetch(url, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+
+  if (!res.ok) {
+    throw new Error(`${res.status} ${res.statusText}`);
+  }
+
+  return res;
 };
 
 const lastTransactionsOfAccount = async (accountNum) => {
@@ -37,7 +69,7 @@ const addRating = async (rating) => {
 };
 
 const addInquiry = async (inquiry) => {
-  const res = await fetch(`${serverURL}/inquiriy`, {
+  const res = await fetch(`${serverURL}/inquiries`, {
     method: "POST",
     body: JSON.stringify(inquiry),
     headers: { "content-type": "application/json" },
@@ -59,11 +91,10 @@ const getExchangeRates = async () => {
     }
 
     const data = await res.json();
-    console.log(data);
 
     return {
-      USD: data.rates.GBP,
-      EUR: data.rates.GBP,
+      USD: data.rates.USD,
+      EUR: data.rates.EUR,
       GBP: data.rates.GBP,
     };
   } catch (error) {
@@ -89,5 +120,4 @@ const getDisectionSum = async (accountNum) => {
   return await getData(`${serverURL}/transactions/${accountNum}/disection`)
 }
 
-export { serverURL, login, addRating, addInquiry, getExchangeRates, lastTransactionsOfAccount, getBranchesData, getExpensesOfAccountByMonth, getIncomesOfAccountByMonth, getCategories, getDisectionSum };
-
+export { serverURL, login, addRating, addInquiry, getExchangeRates, lastTransactionsOfAccount, getBranchesData, getExpensesOfAccountByMonth, getIncomesOfAccountByMonth, getCategories, getDisectionSum, getData, patchData, postData };

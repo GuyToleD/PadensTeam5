@@ -65,6 +65,30 @@ public class Transaction {
         this.toAccountNum = toAccountNum;
     }
 
+    public double amount() {
+        return amount;
+    }
+
+    public Date date() {
+        return date;
+    }
+
+    public String description() {
+        return description;
+    }
+
+    public int categoryId() {
+        return categoryId;
+    }
+
+    public int fromAccountNum() {
+        return fromAccountNum;
+    }
+
+    public int toAccountNum() {
+        return toAccountNum;
+    }
+
     public static Transaction createTransactionFromResultSet(ResultSet rs) throws SQLException {
         return new Transaction(
                 rs.getInt("id"),
