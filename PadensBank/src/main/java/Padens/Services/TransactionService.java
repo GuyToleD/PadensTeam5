@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -22,7 +23,7 @@ public class TransactionService {
         this.transactionRepository = transactionRepository;
     }
 
-    public List<Transaction> getAccountLastTransactions (int accountNum) throws SQLException {
+    public List<Transaction> getAccountLastTransactions(int accountNum) throws SQLException {
         final int AMOUNT_OF_TRANSACTIONS = 5;
 
         logger.info("Getting the last " + AMOUNT_OF_TRANSACTIONS
@@ -43,6 +44,9 @@ public class TransactionService {
         return this.transactionRepository.getAccountIncomesInMonth(startDate, endDate, accountNum);
     }
 
+    public ArrayList<Double> getAccountDisectionSum(int accountNum) throws SQLException {
+        logger.info("Getting account " + accountNum + " disection sum");
 
-
+        return this.transactionRepository.getAccountDisectionSum(accountNum);
+    }
 }
