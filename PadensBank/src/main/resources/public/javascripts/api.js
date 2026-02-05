@@ -10,8 +10,22 @@ const getData = async (url) => {
   return res.json();
 };
 
-const login = async (accountNum, password) =>
-  await getData(`${serverURL}/accounts/login/${accountNum}/${password}`);
+const getExpensesOfAccountByMonth = async (accountNum, startDate, endDate) => {
+  return await getData(`${serverURL}/transactions/${accountNum}/expenses/${startDate}/${endDate}`);
+};
+
+const getIncomesOfAccountByMonth = async (accountNum, startDate, endDate) => {
+  return await getData(`${serverURL}/transactions/${accountNum}/incomes/${startDate}/${endDate}`);
+};
+
+const lastTransactionsOfAccount = async (accountNum) => {
+  return await getData(`${serverURL}/transactions/${accountNum}`);
+};
+
+const login = async (accountNum, password) => {
+  return await getData(`${serverURL}/accounts/login/${accountNum}/${password}`);
+};
+
 const addRating = async (rating) => {
   const res = await fetch(`${serverURL}/ratings`, {
     method: "POST",
@@ -29,7 +43,7 @@ const addInquiry = async (inquiry) => {
     headers: { "content-type": "application/json" },
   });
 
-    if (!res.ok) {
+  if (!res.ok) {
     throw new Error(`${res.status} ${res.statusText}`);
   }
 
@@ -63,4 +77,17 @@ const getExchangeRates = async () => {
   }
 };
 
-export { serverURL, login, addRating, addInquiry, getExchangeRates };
+const getBranchesData = async () => {
+  return await getData(`${serverURL}/branches`);
+}
+
+const getCategories = async () => {
+  return await getData(`${serverURL}/categories`);
+}
+
+const getDisectionSum = async (accountNum) => {
+  return await getData(`${serverURL}/transactions/${accountNum}/disection`)
+}
+
+export { serverURL, login, addRating, addInquiry, getExchangeRates, lastTransactionsOfAccount, getBranchesData, getExpensesOfAccountByMonth, getIncomesOfAccountByMonth, getCategories, getDisectionSum };
+
